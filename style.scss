@@ -1,0 +1,1144 @@
+$col-black: #040404;
+$col-gray: #999999;
+$col-gray-light: #e2e2e2;
+
+@mixin font($f-f, $f-sz, $f-wg, $f-col, $let-sp){
+	font-family: $f-f;
+	font-size: $f-sz;
+	font-weight: $f-wg;
+	color: $f-col;
+	letter-spacing: $let-sp;
+}
+
+%pirata-transparent{
+	text-transform: uppercase;
+	color: white; /* Цвет текста внутри */
+	-webkit-text-stroke: 1px $col-black; /* Толщина и цвет обводки */	
+}
+
+%container{
+    max-width: 1265px;
+    margin-left: auto;
+    margin-right: auto; 
+	padding: 0 20px 0 20px;  
+}
+
+
+%button{
+	width: 222px;
+	height: 52px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	@include font("Readex Pro", 19px, 700, inherit, -0.07rem); /* ! переменная color */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: 0.8s;
+	text-transform: uppercase;
+
+	&:hover{
+		cursor: pointer;
+		box-shadow: 0px 10px 21px 5px rgba(0,0,0,0.42);
+	}
+}
+
+
+
+/* STYLES */
+
+body{
+	background-image: url(./img/Color-Fill.png);
+	background-repeat: no-repeat;
+	background-size: cover;
+
+	
+	.go-top-btn{
+		position: fixed;
+		display: none;
+		justify-content: center;
+		align-items: center;
+		width: 60px;
+		height: 60px;
+		background-color: $col-gray;
+		border-radius: 10px;
+		right: 15px;
+		top: 80vh;
+		cursor: pointer;
+		box-shadow: none;
+		transition: 0.8s;
+		z-index: 3;
+
+		&:hover{
+			box-shadow: 0px 10px 21px 5px rgba(82, 82, 82, 0.42);
+
+		}
+	
+		.ri-arrow-up-line{
+			color: white;
+			font-size: 35px;
+		}
+	}
+
+
+
+	
+	header{
+		position: relative;
+		overflow: hidden;
+
+		.triangle{
+			position: absolute;
+			top: -50px;
+			left: -80px;
+			z-index: -1;
+			
+		}
+		.ellipse{
+			position: absolute;
+			right: -80px;
+			top: 280px;
+			z-index: -1;	
+		}
+
+		.ellipse-outline{
+			position: absolute;
+			bottom: -300px;
+			left: 400px;
+			z-index: -1;	
+		}
+
+		
+		.container{
+			@extend %container;
+			margin-top: 108px;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+	
+	
+			.navigation{
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				flex-direction: row;
+				transition: opacity 0.5s ease, transform 0.5s ease;
+				nav{
+					box-sizing: border-box;	
+					
+					.menu{
+						display: flex;
+						flex-direction: row;
+						gap: clamp(10px, 2.6vw, 50px);
+		
+		
+						li{
+							min-width: 120px; /* для letter-spacing, тк появляется сдвиг */
+							a{
+								@include font("Readex Pro", 19px, 400, inherit, -0.09rem);
+								text-transform: uppercase;
+								color: $col-gray;
+								transition: 0.5s ease-in-out;
+		
+		
+								&:hover{
+									text-shadow: .6px 0px 0px $col-black, -.6px 0px 0px $col-black;
+									transform: scale(1.2);
+									letter-spacing: -0.01rem;
+									color: $col-black;	
+								}
+							}
+						}
+			
+					}
+				}
+			
+				.button-standart{
+					@extend %button;
+					background-color: $col-gray;
+					color: white;
+					margin-left: clamp(20px, 4.4vw, 86px);
+					font-size: clamp(14px, calc(0.875rem + ((1vw - 2.3px) * 0.2959)), 19px);
+					min-height: 0vw;
+				}
+				
+			}
+			.ri-menu-3-fill{
+				display: none;
+				cursor: pointer;
+			}
+			
+		}
+		
+	
+		.hero{
+			margin-top: 125px;
+			.container{
+				@extend %container;
+				display: flex;
+				flex-direction: column;
+		
+				.hero-center{
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					justify-content: center;
+		
+					p{
+						@include font("Readex Pro", 19px, 700, inherit, -0.07rem);
+						text-transform: uppercase;
+					}
+					.vertical-line{
+						width: 4px; 
+						height: 60px; 
+						background-color: $col-black; 
+						margin: 25px 0 25px 0;
+					}
+					h1{
+						@include font("Pirata One", 92px, 700, transparent, 7px);
+						@extend %pirata-transparent;
+						font-size: clamp(55px, calc(3.4375rem + ((1vw - 3.6px) * 2.3718)), 92px);
+						min-height: 0vw;
+						text-align: center;
+					}
+					span{
+						@include font("Readex Pro", 15px, 400, inherit, normal);
+						max-width: 374px;
+						margin: 70px 0 25px 0;
+						text-align: center;
+					}
+					.button-standart{
+						@extend %button;
+						color: white;
+						background-color: $col-black;
+					}
+		
+				}
+		
+				.hero-bottom{
+					@include font("Readex Pro", 22px, 700, inherit, normal);
+					text-transform: uppercase;
+					max-width: 184px;
+					display: flex;
+					text-align: right;
+					margin: 25px 0 100px auto;
+				}
+			}
+		}
+	
+	}
+	
+	.lern-more-section{
+		background-color: $col-black;
+		.container{
+			@extend %container;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			
+	
+			.lern-more-block{
+				display: flex;
+				flex-direction: column;
+				max-width: 338px;
+				position: relative;
+	
+	
+	
+				h2{@include font("Readex Pro", 23px, 700, white, normal); text-transform: uppercase; margin: 86px 0 45px 0;}
+				span{@include font("Readex Pro", 19px, 400, white, normal); text-transform: uppercase;}
+				p{@include font("Readex Pro", 15px, 400, $col-gray, normal); margin: 15px 0 45px 0; line-height: 17px;}
+	
+				.lern-more-link{
+					display: flex;
+					align-items: center;
+					gap: 24px;
+					margin-bottom: 86px;
+					a{
+						@include font("Readex Pro", 15px, 700, white, normal); 
+						text-transform: uppercase; 
+						text-decoration: underline;
+						text-underline-offset: 5px;
+							
+					}
+					.ri-arrow-right-line{color: white; font-size: 25px;}
+				}
+	
+	
+			}
+	
+			.lern-more-block:nth-child(2){
+				margin: 0 118px 0 118px;
+				&::after{
+					content: "";
+					background-color: white;
+					width: 3px;
+					height: 320px;
+					position: absolute;
+					top: 40px;
+					right: -59px;
+				}
+	
+				&::before{
+					content: "";
+					background-color: white;
+					width: 3px;
+					height: 320px;
+					position: absolute;
+					top: 40px;
+					left: -59px;
+				}
+			}
+	
+		}
+	}
+	
+	.offer-section{
+		position: relative;
+		overflow: hidden;
+		.squre-black{
+			position: absolute;
+			background-color: $col-black;
+			width: 65px;
+			height: 54px;
+			top: 70px;
+			left: 0;
+		}
+		.line-black{
+			display: block;
+			position: absolute;
+			background-color: $col-black;
+			width: 310px;
+			height: 13px;
+			bottom: 244px;
+			right: 35%;
+
+		}
+		.triangle{
+			position: absolute;
+			z-index: -1;
+			bottom: 0;
+			left: 20%;
+			transform: rotate(15deg);
+		}
+
+			
+	
+
+		.container{
+			@extend %container;
+			display: flex;
+			flex-direction: row;
+			margin-top: 174px; 
+			margin-bottom: 348px;
+			gap: 50px;
+			justify-content: center;
+			align-items: center;
+			flex-wrap: wrap;
+			.img-wrapper{
+				max-width: 692px;
+				max-height: 454px;
+				background-size: cover;
+				background-position: center;
+				img{
+					max-width: 100%;
+				}
+			}
+	
+			.offer-text{
+				max-width: 483px;
+				h3{
+					@include font("Pirata One", 92px, 700, transparent, 7px);
+					@extend %pirata-transparent;
+					font-size: clamp(55px, calc(3.4375rem + ((1vw - 3.6px) * 2.3718)), 92px);
+					min-height: 0vw;
+				};
+	
+				p{
+					@include font("Readex Pro", 15px, 400, $col-gray, normal);
+					margin-top: 34px;
+				}
+	
+				.button-standart{
+					@extend %button;
+					margin-top: 51px;
+					color: $col-black;
+					background-color: transparent;
+					border: 3px solid $col-black;
+				}
+			}
+		}
+	}
+	
+	
+	.batch-section{
+		position: relative;
+		overflow: hidden;
+		padding-bottom: 246px;
+		.rectangle-black{
+			position: absolute;
+			z-index: -1;
+			width: 30px;
+			height: 120px;
+			bottom: 0;
+			background-color: $col-black;
+			right: 35%;
+			bottom: 180px;
+		}
+		.ellipse{
+			position: absolute;
+			z-index: -1;
+			right: 15%;
+		}
+
+		.container{
+			@extend %container;
+			h3{
+				@include font("Pirata One", 92px, 700, transparent, 7px);
+				@extend %pirata-transparent;
+				font-size: clamp(55px, calc(3.4375rem + ((1vw - 3.6px) * 2.3718)), 92px);
+				min-height: 0vw;
+			}
+			.batch-text-wrapper{
+				display: flex;
+				flex-direction: row;
+				margin-top: 65px;
+				gap: clamp(15px, 3.75vw, 72px);
+				.batch-event-text{
+					display: flex;
+					flex-direction: column;
+					.section_01{
+						display: flex;
+						flex-direction: column;
+						position: relative;
+	
+						.section_01-line{
+							margin-bottom: 14px;
+							max-width: 230px;
+							height: 3px;
+							background-color: $col-black;
+	
+						}
+						h4{
+							@include font("Readex Pro", 21px, 700, $col-black, normal); 
+							text-transform: uppercase;
+						}
+	
+						span{
+							@include font("Readex Pro", 15px, 600, $col-black, normal);
+							text-transform: uppercase;
+							margin-top: 34px;
+						}
+						p{
+							@include font("Readex Pro", 15px, 400, $col-gray, normal);
+							max-width: 225px;
+							margin-top: 16px;
+						}
+					}
+	
+					.section_02{
+						display: flex;
+						flex-direction: column;
+						margin-top: 65px;
+						position: relative;
+						
+						h5{
+							@include font("Readex Pro", 15px, 600, $col-black, normal); 
+							text-transform: uppercase;
+	
+							&::before{
+								content: "";
+								position: absolute;
+								width: 20px;
+								height: 3px;
+								background-color: $col-black;
+								top: -32px;
+							}
+						}
+						p{
+							@include font("Readex Pro", 15px, 400, $col-gray, normal);
+							max-width: 225px;
+							margin-top: 16px;
+						}
+					}
+	
+					
+				}
+	
+				.batch-class-text{
+					position: relative;
+	
+					.batch-class-line{
+						max-width: 492px;
+						height: 3px;
+						background-color: $col-black;
+						margin-bottom: 14px;
+					}
+					h4{
+						@include font("Readex Pro", 21px, 700, $col-black, normal); 
+						text-transform: uppercase;
+					}
+	
+					.batch-class-text-wrapper{
+						display: flex;
+						flex-direction: row;
+						gap: 56px;
+						flex-wrap: wrap;
+						.batch-class-text-left{
+							.section_01{
+								margin-top: 34px;
+								h5{@include font("Readex Pro", 15px, 600, $col-black, normal); text-transform: uppercase;}
+								p{
+									@include font("Readex Pro", 15px, 400, $col-gray, normal);
+									max-width: 225px;
+									margin-top: 16px;
+								}
+							}
+	
+							.section_02{
+								margin-top: 65px;
+								position: relative;
+								h5{
+									@include font("Readex Pro", 15px, 600, $col-black, normal); 
+									text-transform: uppercase;
+									&::before{
+										content: "";
+										position: absolute;
+										width: 20px;
+										height: 3px;
+										background-color: $col-black;
+										top: -32px;
+									}
+								}
+								p{
+									@include font("Readex Pro", 15px, 400, $col-gray, normal);
+									max-width: 225px;
+									margin-top: 16px;
+								}
+							}
+						}
+	
+						.batch-class-text-right{
+							.section_01{
+								margin-top: 34px;
+								h5{@include font("Readex Pro", 15px, 600, $col-black, normal); text-transform: uppercase;}
+								p{
+									@include font("Readex Pro", 15px, 400, $col-gray, normal);
+									max-width: 225px;
+									margin-top: 16px;
+								}
+							}
+	
+							.section_02{
+								position: relative;
+								margin-top: 65px;
+								h5{
+									@include font("Readex Pro", 15px, 600, $col-black, normal); 
+									text-transform: uppercase;
+									&::before{
+										content: "";
+										position: absolute;
+										width: 20px;
+										height: 3px;
+										background-color: $col-black;
+										top: -32px;
+									}
+								}
+								p{
+									@include font("Readex Pro", 15px, 400, $col-gray, normal);
+									max-width: 225px;
+									margin-top: 16px;
+								}
+							}
+						}
+					}
+	
+				}
+				
+			}
+	
+		}
+	}
+
+	.grid_pioneer_wrapper{
+		position: relative;
+		overflow: hidden;
+		.triangle{
+			position: absolute;
+			bottom: 0;
+			right: 25%;
+			z-index: -1;
+			
+		}
+		.ellipse{
+			position: absolute;
+			right: 10%;
+			top: 50%;
+			z-index: -1;	
+		}
+
+		.ellipse-outline{
+			position: absolute;
+			bottom: 10%;
+			left: -5%;
+			z-index: -1;
+			transform: rotate(-180deg);
+		}
+		.grid-section{		
+			.container{
+				@extend %container;
+				max-width: 1216px;
+				padding: 0;
+				background-color: gainsboro;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;	
+		
+				
+		
+				.grid-block{
+					width: 405px;
+					height: 352px;	
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+		
+					.grid-text{
+						h2{@include font("Readex Pro", 23px, 700, $col-black, normal); margin: 0 0 15px 0;}
+						span{@include font("Readex Pro", 19px, 500, $col-gray, normal);}
+						.lern-more-link{
+							display: flex;
+							align-items: center;
+							gap: 24px;
+							margin-top: 145px;
+							a{
+								@include font("Readex Pro", 15px, 700, $col-black, normal); 
+								text-transform: uppercase; 
+								text-decoration: underline;
+								text-underline-offset: 5px;
+									
+							}
+							.ri-arrow-right-line{color: $col-black; font-size: 25px;}
+						}
+		
+					}
+				}
+		
+				.grid-img {
+					width: 100%;
+					height: 100%;
+					object-fit: contain; 
+					max-width: 405px;
+					max-height: 352px;
+		
+					img{
+						max-width: 100%;
+					}
+				}
+		
+			}
+		}
+		
+		
+		.pioneer-section{
+			margin-top: 200px;
+			.container{
+				@extend %container;
+				display: flex;
+				flex-direction: row;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				padding-bottom: 30px;
+				.pioneer-section-left{
+					display: flex;
+					flex-direction: column;
+					max-width: 520px;
+		
+					h1{
+						@include font("Pirata One", 74px, 700, transparent, 7px);
+						@extend %pirata-transparent;
+						font-size: clamp(55px, calc(3.4375rem + ((1vw - 3.6px) * 2.3718)), 74px);
+						min-height: 0vw;
+					}
+					span{
+						@include font("Readex Pro", 15px, 400, inherit, normal);
+						margin: 35px 0 62px 0;
+						text-align: start;
+					}
+					.button-standart{
+						@extend %button;
+						color: white;
+						background-color: $col-black;
+					}
+		
+				}
+		
+				.pioneer-section-right{
+					@include font("Readex Pro", 22px, 700, inherit, normal);
+					text-transform: uppercase;
+					max-width: 200px;
+					display: flex;
+					text-align: right;
+					align-items: flex-end;
+					padding-top: 20px;
+				}
+			}
+		}
+
+	}
+
+	
+	.one-image-section{
+		margin-top: 84px;
+		min-height: 395px;
+		min-width: 100%;
+		background-image: url(./img/wide-image.png);
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-position: center;	
+	}
+	
+	.faq-section{
+		
+		margin: 0 0 0 auto;
+		height: 1100px;
+		position: relative;
+		overflow: hidden;
+		
+
+		.triangle{
+			position: absolute;
+			left: 10%;
+			top: 15%;
+			z-index: -1;
+			transform: rotate(25deg);
+			width: 335px;
+			height: auto;
+			
+		}
+		.ellipse{
+			position: absolute;
+			width: 486px;
+			height: auto;
+			bottom: 0;
+			z-index: -1;	
+		}
+
+		.ellipse-outline{
+			position: absolute;
+			top: -30%;
+			right: -20%;
+			z-index: -1;
+			transform: rotate(-180deg);
+		}
+
+
+		
+	
+		.container{
+			@extend %container;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			justify-content: flex-start;
+	
+			.faq-wrapper{
+	
+				.faq-title{
+					max-width: 756px;
+					display: flex;
+					flex-direction: row;
+					justify-content: flex-start;
+					h3{
+						margin-top: 120px;
+						@include font("Pirata One", 154px, 700, inherit, 7px);
+						text-transform: uppercase;
+						font-size: clamp(55px, calc(3.4375rem + ((1vw - 3.6px) * 2.3718)), 154px);
+					}
+				}
+		
+				.accordion{
+					margin-top: 38px;
+					max-width: 756px;
+					display: flex;
+					flex-direction: column;
+					gap: 30px;
+		
+					li{
+						border: 3px solid $col-black;
+						padding: 30px 45px 30px 45px ;
+						position: relative;
+		
+						input[type="radio"]{
+							display: none;
+							
+						}
+		
+						input[type="radio"]:checked + label + .content{
+							max-height: 258px;
+							padding-top: 60px;
+						}
+		
+						input[type="radio"]:checked + label::after{
+							content: "-";
+							transform: scaleX(1.6);
+		
+						}
+		
+		
+		
+						label{
+							@include font("Readex Pro", 17px, 500, $col-black, -1px);
+							/* margin-right: 70px; */
+							
+		
+							&::after{
+								content: "+";
+								@include font("Readex Pro", 35px, 300, $col-black, -1px);
+								position: absolute;
+								top: 18px;
+								right: 46px;
+								cursor: pointer;
+		
+							}
+						}
+						.content{
+							max-width: 656px;
+							max-height: 0;
+							overflow: hidden;
+							transition: max-height 0.8s, padding 0.8s;
+	
+							.content-line{
+								max-width: 627px;
+								height: 2px;
+								background-color: $col-gray;
+								margin-bottom: 32px;
+							}
+							
+							p{
+								@include font("Readex Pro", 15px, 300, $col-gray, normal);
+	
+							}
+						}
+		
+					}
+				}
+	
+			}
+	
+		}
+	}
+	
+	
+	
+	.cards-section{
+		position: relative;
+		overflow: hidden;
+		padding-bottom: 300px;
+		.ellipse-outline{
+			position: absolute;
+			z-index: -1;
+			bottom: 0;
+			right: 20%;
+			transform: rotate(180deg);
+
+		}
+		.container{
+			@extend %container;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+			gap: 50px;
+			flex-wrap: wrap;
+			
+			.card{
+				max-width: 370px;
+				height: 444px;
+	
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				border: 3px solid $col-black;
+				background-color: white;
+	
+				-webkit-box-shadow: 10px 9px 5px 0px rgba(0,0,0,0.92);
+				-moz-box-shadow: 10px 9px 5px 0px rgba(0,0,0,0.92);
+				box-shadow: 10px 9px 5px 0px rgba(0,0,0,0.92);
+				
+	
+				img{
+					margin: 53px 0 53px 0;
+				}
+				h6{
+					@include font("Readex Pro", 25px, 700, inherit, normal); margin-bottom: 16px;
+					font-size: clamp(18px, calc(1.125rem + ((1vw - 3.6px) * 0.4487)), 25px);
+					min-height: 0vw;
+				}
+				span{
+					@include font("Readex Pro", 18px, 600, inherit, normal);
+					font-size: clamp(13px, calc(0.8125rem + ((1vw - 3.6px) * 0.3205)), 18px);
+					min-height: 0vw;
+				}
+				.card-text-wrapper{
+					max-width: 284px;
+					margin: 32px 43px 56px 43px;
+					p{
+						@include font("Readex Pro", 15px, 500, $col-gray, normal);
+						text-align: center;
+	
+						font-size: clamp(10px, calc(0.625rem + ((1vw - 3.6px) * 0.3205)), 15px);
+						min-height: 0vw;
+					}
+				}
+	
+			}
+		}
+	}
+	
+	.form-section{
+		position: relative;
+		overflow: hidden;
+
+		.triangle{
+			position: absolute;
+			z-index: -1;
+			bottom: 0;
+			right: 0;
+		}
+		.ellipse{
+			position: absolute;
+			z-index: -1;
+			bottom: 30%;
+			left: 10%; 
+		}
+	
+		.container{
+			@extend %container;
+			max-width: 760px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			padding-bottom: 30px;
+	
+			h3{
+				@include font("Pirata One", 118px, 700, inherit, 7px);
+				text-transform: uppercase;
+				font-size: clamp(55px, calc(3.4375rem + ((1vw - 3.6px) * 2.3718)), 118px);
+				min-height: 0vw;
+			}
+			.form{
+				display: flex;
+				flex-direction: column;
+				gap: 18px;
+				margin-top: 32px;
+				width: 100%;
+	
+				.name, .last-name, .email{	
+					height: 55px;
+					padding-left: 40px;
+				}
+	
+				.message{	
+					padding-left: 40px;
+					padding-top: 25px;
+				}
+	
+				.name, .last-name, .email, .message{
+					border: 3px solid $col-gray;
+					background-color: $col-gray-light;
+					border-radius: 7px;
+					@include font("Readex Pro", 15px, 400, $col-gray, normal);
+				}
+	
+			}
+			.button-standart{
+				@extend %button;
+				color: white;
+				background-color: $col-black;
+				margin-top: 62px;
+				
+			}
+		}
+	}
+	
+	footer{
+		margin-top: 164px;
+		position: relative;
+		overflow: hidden;
+		padding-bottom: 80px;
+
+		.ellipse-outline{
+			position: absolute;
+			z-index: -1;
+			bottom: -30%;
+			left: -10%;
+			transform: rotate(180deg);
+		}
+		.container{
+			@extend %container;
+			padding: 85px 0 100px 0;
+			background-color: $col-black;
+			border-radius: 10px;
+			
+			.footer-top{
+				margin: 0 80px 0 80px;
+				display: flex;
+				flex-direction: row;
+				justify-content: space-between;
+				h3{
+					@include font("Pirata One", 85px, 600, inherit, 7px);
+					color: transparent; /* Цвет текста внутри */
+					-webkit-text-stroke: 1px white; /* Толщина и цвет обводки */
+					font-size: clamp(55px, calc(3.4375rem + ((1vw - 3.6px) * 2.3718)), 85px);
+					min-height: 0vw;
+					text-transform: uppercase;
+					padding-bottom: 20px;
+				}
+				p{
+					@include font("Readex Pro", 18px, 400, white, normal);
+	
+					font-size: clamp(10px, calc(0.625rem + ((1vw - 3.6px) * 0.5128)), 18px);
+					min-height: 0vw;
+				}
+			}
+			h4{
+				margin: 63px 80px 0 80px;
+				@include font("Readex Pro", 25px, 600, white, normal);
+			}
+	
+			.footer-links{
+				margin: 50px 80px 0 80px;
+				
+				display: flex;
+				flex-direction: column;
+				flex-wrap: wrap;
+				gap: 34px;
+	
+				max-width: 850px;
+				height: 131px;
+	
+				a{
+					@include font("Readex Pro", 21px, 300, $col-gray, normal);
+	
+					font-size: clamp(15px, calc(0.9375rem + ((1vw - 3.6px) * 0.3846)), 21px);
+					min-height: 0vw;
+					transition: 0.5s ease-in-out;
+				} :hover{
+					color: white;
+				}
+			}
+		}
+	}
+
+}
+
+
+/* max-width: 732px */
+@media (max-width: 732px){
+	body{
+		header{
+			position: relative;
+			.container{
+				display: flex;
+				justify-content: flex-end;
+				margin-top: 50px;
+				.navigation{
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					position: fixed;
+					transform: translateX(100%);
+					flex-direction: column;
+					gap: 20px;
+					right: 0px;
+					top: 0px;
+					background-color: rgba(255, 255, 255, 0.978);
+					width: 100vw;
+					height: 100vh;
+					z-index: 3;
+					nav{
+	
+						.menu{
+							display: flex;
+							flex-direction: column;
+							gap: 20px;
+	
+							li{
+								text-align: center;
+							}
+						}
+					}
+	
+					.button-standart{
+						margin-left: 0;
+					}
+				}
+	
+				.navigation.visible {
+					display: flex;
+					opacity: 1;
+					transform: translateX(0);
+				}
+				.ri-menu-3-fill{
+					display: block;
+					position: fixed;
+					z-index: 4;
+					transition: 0.5s ease-in-out;
+
+				}
+				.ri-menu-3-fill:hover{
+					transform: scale(2);
+				}
+			}
+		}
+
+		.offer-section{
+			.line-black{
+				display: none;
+			}
+		}
+	
+		.lern-more-section{
+			.container{
+				/* flex-wrap: wrap; */
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				.lern-more-block:nth-child(2){
+					margin: 0;
+					&::after{
+						content: "";
+						display: none;
+	
+					}
+		
+					&::before{
+						content: "";
+						display: none;
+	
+					}
+				}
+			}
+		}
+	
+		footer{
+			.container{
+				.footer-top{
+					flex-wrap: wrap;
+				}
+				.footer-links{
+					height: 305px;
+				}
+			}
+		}
+	}
+
+}
+
+
+
+
